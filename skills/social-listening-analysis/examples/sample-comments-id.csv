@@ -1,0 +1,41 @@
+post_id,timestamp,platform,source_type,username,text,existing_sentiment,shares,saves,views
+IG_2026_12_01,2026-12-18T08:15:00Z,instagram,owned_comment,@budi_santoso,"Mantap banget nunggu 2 jam cuma buat dapet stok habis",negative,0,1,420
+IG_2026_12_01,2026-12-18T08:16:00Z,instagram,owned_comment,@budi_santoso,"Mantap banget nunggu 2 jam cuma buat dapet stok habis",negative,0,1,420
+IG_2026_12_01,2026-12-18T08:22:00Z,instagram,owned_comment,@sari_k,"🔥🔥🔥",positive,0,0,420
+IG_2026_12_01,2026-12-18T08:30:00Z,instagram,owned_comment,@dimas_p,"Beli di mana ya kalau di Jakarta Timur?",neutral,1,3,420
+IG_2026_12_01,2026-12-18T08:45:00Z,instagram,owned_comment,@rini_w,"Ikutan giveaway! @andi1 @citra2 @deni3 @eka4",neutral,0,0,420
+IG_2026_12_01,2026-12-18T09:05:00Z,instagram,owned_comment,@kopi_lover_id,"Jujur worth it parah sih, rasanya nggak bikin eneg",positive,5,14,420
+IG_2026_12_01,2026-12-18T09:20:00Z,instagram,reply,@agus_t,"Keren sih, rusak hari pertama pas baru dibuka",negative,0,0,420
+IG_2026_12_01,2026-12-18T09:40:00Z,instagram,owned_comment,@jaksel_notes,"Agak pricey tapi oke buat sesekali, packagingnya juga clean",positive,2,6,420
+IG_2026_12_01,2026-12-18T10:02:00Z,instagram,owned_comment,@melati_h,"😭😭😭",negative,0,0,420
+IG_2026_12_01,2026-12-18T10:15:00Z,instagram,owned_comment,@reseller_jkt,"Cek keranjang kuning ya kak, open reseller WA 081234567890",neutral,0,0,420
+IG_2026_12_01,2026-12-18T10:30:00Z,instagram,owned_comment,@dewii_s,"Emang boleh se-smooth ini? Udah botol ketiga",positive,4,11,420
+IG_2026_12_01,2026-12-18T10:48:00Z,instagram,reply,@budi_santoso,"Mantap banget nunggu 2 jam cuma buat dapet stok habis",negative,0,0,420
+IG_2026_12_01,2026-12-18T11:10:00Z,instagram,owned_comment,@bayu_pr,"Ada yang udah coba mix sama kopi susu nggak?",neutral,1,5,420
+IG_2026_12_01,2026-12-18T11:35:00Z,instagram,owned_comment,@tag_bot_99,"@teman1 @teman2 @teman3 @teman4 @teman5",neutral,0,0,420
+TT_2026_12_04,2026-12-19T11:00:00Z,tiktok,earned_mention,@review_pagi,"Auto skip kalau masih promo bundling aneh begini, mending beli satuan",negative,3,2,1850
+TT_2026_12_04,2026-12-19T11:12:00Z,tiktok,owned_comment,@nina_r,"Udah nyoba 3 varian dan semuanya konsisten, bakal repurchase",positive,8,21,1850
+TT_2026_12_04,2026-12-19T11:30:00Z,tiktok,owned_comment,@fajar_m,"Ada versi low sugar nggak min?",neutral,0,4,1850
+TT_2026_12_04,2026-12-19T12:05:00Z,tiktok,owned_comment,@tika_s,"👍👏",positive,0,0,1850
+TT_2026_12_04,2026-12-19T12:20:00Z,tiktok,reply,@admin_reply,"Done min, mau dong merch-nya",neutral,0,0,1850
+TT_2026_12_04,2026-12-19T12:40:00Z,tiktok,earned_mention,@dapur_rumah,"Jujur ini lebih cocok buat sarapan daripada ngemil malem",positive,7,16,1850
+TT_2026_12_04,2026-12-19T13:02:00Z,tiktok,owned_comment,@raka_h,"Tutupnya gampang bocor kalau ditaruh tas selempang",negative,2,1,1850
+TT_2026_12_04,2026-12-19T13:25:00Z,tiktok,earned_mention,@malay_reader,"Sedap jugak rasa dia, tak terlalu manis",positive,1,3,1850
+TT_2026_12_04,2026-12-19T13:50:00Z,tiktok,owned_comment,@jastip_bdg,"Open jastip kota Bandung, syarat GA cek bio ya",neutral,0,0,1850
+TT_2026_12_04,2026-12-19T14:15:00Z,tiktok,owned_comment,@vina_k,"🤨",neutral,0,0,1850
+X_2026_12_09,2026-12-20T03:10:00Z,x,earned_mention,@thread_indo,"Lumayan juga sih buat nemenin kerja malem, walau di minimarket sering kosong",neutral,4,9,930
+X_2026_12_09,2026-12-20T03:45:00Z,x,earned_mention,@yusuf_k,"Kalau dibanding kompetitor sebelah, ini jauh lebih balance di aftertaste",positive,12,19,930
+X_2026_12_09,2026-12-20T04:18:00Z,x,earned_mention,@kecewa_berat,"CS-nya slow respon banget, komplain dari kemarin belum ada balasan",negative,1,0,930
+X_2026_12_09,2026-12-20T05:00:00Z,x,earned_mention,@sea_viewer,"Actually pretty good for a quick afternoon pick-me-up",positive,2,3,930
+X_2026_12_09,2026-12-20T05:30:00Z,x,earned_mention,@bot_farm_01,"https://promo-spam.example.com diskon 90% klik sekarang",neutral,0,0,930
+X_2026_12_09,2026-12-20T06:10:00Z,x,earned_mention,@andi_tech,"Klaim 'no added sugar' nya jelas, nggak bikin bingung pas baca label",positive,5,10,930
+X_2026_12_09,2026-12-20T06:45:00Z,x,earned_mention,@sinta_w,"Kok harganya beda-beda tiap Alfamart ya?",neutral,0,2,930
+X_2026_12_09,2026-12-20T07:15:00Z,x,earned_mention,@doni_r,"Nggak nyangka bakal se-solid ini sih, padahal awalnya ragu",positive,6,12,930
+TH_2026_12_12,2026-12-21T07:05:00Z,threads,earned_mention,@nadia_c,"Suka banget campaign-nya, nggak maksa jualan tapi tetep nempel",positive,6,15,640
+TH_2026_12-12,2026-12-21T07:40:00Z,threads,owned_comment,@hendra_l,"Harga naik lagi nih? Padahal baru seminggu lalu promo",negative,1,2,640
+TH_2026_12_12,2026-12-21T08:10:00Z,threads,reply,@putri_a,"...",neutral,0,0,640
+TH_2026_12_12,2026-12-21T08:55:00Z,threads,earned_mention,@rizky_d,"Buat yang nanya ukuran, di box-nya udah jelas kok",neutral,2,5,640
+TH_2026_12_12,2026-12-21T09:30:00Z,threads,owned_comment,@clara_v,"Literally my go-to drink after gym, super refreshing",positive,9,18,640
+TH_2026_12_12,2026-12-21T10:05:00Z,threads,earned_mention,@gilang_p,"Varian original aman, tapi yang rasa baru agak kemanisan buat gue",neutral,1,4,640
+TH_2026_12_12,2026-12-21T10:40:00Z,threads,reply,@maya_n,"Bagus sih fotonya, cuma sayang stoknya zonk terus",negative,0,1,640
+TH_2026_12_12,2026-12-21T11:15:00Z,threads,owned_comment,@eko_s,"💯",positive,3,7,640

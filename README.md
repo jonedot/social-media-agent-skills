@@ -3,7 +3,7 @@
 [![Agent Skills Spec](https://img.shields.io/badge/Agent_Skills_Spec-Compatible-blue)](https://agentskills.io/specification)
 [![Format](https://img.shields.io/badge/Format-Plain_Markdown-black)](#how-to-use-works-with-any-agentic-ai)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-None-brightgreen)](#how-to-use-works-with-any-agentic-ai)
-[![Version](https://img.shields.io/badge/Release-v1.0.0-orange)](#license--status)
+[![Version](https://img.shields.io/badge/Release-v1.1.0-orange)](#license--status)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license--status)
 
 A tight, opinionated set of **platform-agnostic, agent-ready Markdown skills** for **digital marketing governance and project management**. Instead of loose prompt templates, these three skills form a **closed-loop operating system** covering the exact moments where campaigns most often lose money, momentum, and credibility:
@@ -54,7 +54,8 @@ social-media-agent-skills/
         ├── scripts/
         │   └── prep_listening.py               # Optional Level 2 deterministic prep & QA summary
         └── examples/
-            └── sample-comments-id.csv          # 40-row ID/SEA smoke test fixture
+            ├── sample-comments-id.csv          # 40-row ID/SEA smoke test fixture
+            └── sample-report-brief.md          # Rendered example brief from fixture
 ```
 
 ---
@@ -96,11 +97,13 @@ These skills are **100% tool-neutral plain Markdown** with standard YAML frontma
 
 **Quick install**
 ```bash
-# 1. Clone the repository
+# Option A: Install via skills CLI (works with Claude Code, Codex, Anti Gravity, etc.)
+npx skills add jonedot/social-media-agent-skills
+
+# Option B: Clone and copy manually
 git clone https://github.com/jonedot/social-media-agent-skills.git
 cd social-media-agent-skills
 
-# 2. Install globally (pick your runner)
 # Claude Code
 mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
 
@@ -134,6 +137,6 @@ These skills ask you to share campaign briefs, feedback threads, performance exp
 
 ## License & Status
 
-- **Status:** `v1.0.0` (closed-loop governance MVP — execution/creative production and mid-flight media buying are intentionally out of scope for v1).
+- **Status:** `v1.1.0` (closed-loop governance + upstream `social-listening-analysis` skill — execution/creative production and mid-flight media buying are intentionally out of scope).
 - **License:** [MIT License](https://mit-license.org/) — free to use, fork, and adapt for your team or industry.
 - Contributions, forks, and industry adaptation PRs are welcome.

@@ -19,7 +19,8 @@ social-listening-analysis/
 ├── scripts/
 │   └── prep_listening.py                # Optional Level 2 deterministic prep, salted hash & JSON QA summary
 └── examples/
-    └── sample-comments-id.csv           # 40-row anonymized ID/SEA smoke test (sarcasm, emojis, noise traps)
+    ├── sample-comments-id.csv           # 40-row anonymized ID/SEA smoke test (sarcasm, emojis, noise traps)
+    └── sample-report-brief.md           # Rendered example output from the 40-row fixture
 ```
 
 ---
@@ -43,7 +44,7 @@ social-listening-analysis/
 1. **Ad-Hoc Launch Pulse (Level 1 — Webchat, no Python):**  
    Attach `SKILL.md` + `templates/report-brief.md`, upload a ~150-row CSV, and say *"quick run — Weekly"*. Output: obfuscated `Start / Stop / Continue` brief with dataset-inferred context flagged in Section 3 and Section 7 marked `Skipped — live web context unavailable` if live browsing is off.
 2. **Post-Campaign / Multi-Batch Audit (Level 2 — Harness):**  
-   Run `scripts/prep_listening.py` on your export to strip raw handles, deduplicate on `(author_hash, text_clean, post_id)`, flag `emoji_only` rows, and output a JSON QA summary. Score sentiment via Lane B transformers or chunked API calls, verify 20–30 human spot-checks on sarcasm/irony, and hand the locked `report-brief.md` to `python-pptx`.
+   Run `scripts/prep_listening.py` on your export to strip raw handles, deduplicate on `(author_hash, text_clean, post_id)`, flag `emoji_only` rows, and output a JSON QA summary. Score sentiment via Lane B transformers or chunked API calls, verify 20–30 human spot-checks on sarcasm/irony, and hand the locked `report-brief.md` to `python-pptx`. See [`examples/sample-report-brief.md`](examples/sample-report-brief.md) for a complete rendered example from the 40-row fixture.
 
 ---
 

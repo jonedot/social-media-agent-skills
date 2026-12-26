@@ -122,5 +122,5 @@ These skills ask you to share campaign briefs, feedback threads, performance exp
 ## License & Status
 
 - **Status:** `v1.0.0` (closed-loop governance MVP — execution/creative production and mid-flight media buying are intentionally out of scope for v1).
-- **License:** [MIT License](LICENSE) — free to use, fork, and adapt for your team or industry.
+- **License:** [MIT License](https://mit-license.org/) — free to use, fork, and adapt for your team or industry.
 - Contributions, forks, and industry adaptation PRs are welcome.

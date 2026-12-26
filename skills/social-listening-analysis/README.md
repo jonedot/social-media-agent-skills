@@ -1,62 +1,73 @@
-# Social Media Agent Skills
+# Social Listening Analysis (`social-listening-analysis`)
 
-A modular, open-use collection of Markdown agent skills (`SKILL.md`) for social media strategy, campaign governance, reporting, and social listening—built with the Indonesian/SEA market in mind and adaptable across FMCG and other industries.
+A webchat-first, harness-ready social listening skill for turning raw public social media comments, mentions, and competitor posts into a decision-ready `Start / Stop / Continue` executive brief.
 
-Designed to work in **webchat-first** setups (Claude, ChatGPT, Gemini) and AI coding/agent harnesses (Anti Gravity, Claude Code, Codex, Kilo Code).
+> **Root README Policy:** All skill-specific trade-offs, Level 1 vs. Level 2 notes, and smoke-test instructions live **here** so the repository root `README.md` stays a lean index for `SEARCH → ALIGNED → BRIDGE` and this skill.
 
 ---
 
-## Repository Structure
+## What's Inside
 
 ```text
-social-media-agent-skills/
-├── README.md                              # Lean root index (this file)
-├── .gitignore
+social-listening-analysis/
+├── README.md                            # This file: trade-offs, Level 1/2 usage & smoke-test notes
+├── SKILL.md                             # Core rules, fast-path, privacy gate, rubric & output contract
 ├── references/
-│   └── context-intake.md                  # Shared intake schema for brand & campaign context
-└── skills/
-    ├── campaign-funnel-evaluation/        # SEARCH framework: funnel audit & creative reasoning
-    │   └── SKILL.md
-    ├── stakeholder-approval-workflow/     # ALIGNED framework: multi-department review & veto gates
-    │   └── SKILL.md
-    ├── performance-reporting-memo/        # BRIDGE framework: factual storytelling over raw charts
-    │   └── SKILL.md
-    └── social-listening-analysis/         # Upstream/pulse: 3-tier listening & advocacy proxy
-        ├── README.md                      # Trade-offs, Level 1/2 usage & smoke-test notes
-        ├── SKILL.md                       # Core rules, fast-path, privacy gate & rubric
-        ├── references/
-        │   └── collection-playbook.md     # 3-tier intake schema, dedupe & language routing
-        ├── templates/
-        │   └── report-brief.md            # Unified 9-section cadence brief
-        ├── scripts/
-        │   └── prep_listening.py          # Optional Level 2 deterministic prep & QA summary
-        └── examples/
-            └── sample-comments-id.csv     # 40-row ID/SEA smoke test fixture
+│   └── collection-playbook.md           # 3-tier intake schema, dedupe, noise filter & language routing
+├── templates/
+│   └── report-brief.md                  # Unified 9-section cadence brief (Ad-Hoc, Weekly–Annual, DAR/AAR)
+├── scripts/
+│   └── prep_listening.py                # Optional Level 2 deterministic prep, salted hash & JSON QA summary
+└── examples/
+    └── sample-comments-id.csv           # 40-row anonymized ID/SEA smoke test (sarcasm, emojis, noise traps)
 ```
 
 ---
 
-## Skills Index
+## Two-Lane Execution (Level 1 vs. Level 2)
 
-| Stage | Skill | Framework / Focus | What It Does |
-| :--- | :--- | :--- | :--- |
-| **0. Upstream / Pulse** | [`social-listening-analysis`](skills/social-listening-analysis/SKILL.md) | **3-Tier Listening + Advocacy Proxy** | Webchat-first (`No Python` opt-out supported) with optional Level 2 prep script, composite-key dedupe, `emoji_only` pre-guard, and `n < 30` advocacy gate ([details & smoke test](skills/social-listening-analysis/README.md)). |
-| **1. Evaluate** | [`campaign-funnel-evaluation`](skills/campaign-funnel-evaluation/SKILL.md) | **SEARCH** | Baseline audit gate, lower-funnel weighting, and objective-to-creative reasoning. |
-| **2. Govern** | [`stakeholder-approval-workflow`](skills/stakeholder-approval-workflow/SKILL.md) | **ALIGNED** | Tracks multi-department reviews, pushbacks, and legal/sender vetoes across approval rounds. |
-| **3. Report** | [`performance-reporting-memo`](skills/performance-reporting-memo/SKILL.md) | **BRIDGE** | Turns performance data into factual, decision-ready storytelling instead of raw chart dumps. |
+| Aspect | Level 1 — Webchat Default (`No Python`) | Level 2 — Harness Upgrade (`scripts/prep_listening.py`) |
+| :--- | :--- | :--- |
+| **Setup friction** | Zero — works in any browser chat | Requires Python (stdlib only for prep; ML optional) |
+| **Best for** | Quick pulses, spot checks, `≤ 300` rows | `1,000+` rows, repeatable runs, `python-pptx` pipelines |
+| **Data hygiene** | Prompt-guided / spreadsheet dedupe & masking | Deterministic composite-key dedupe + salted SHA-256 hashing |
+| **Sentiment lane** | **Lane A:** LLM rubric (ID/SEA sarcasm, Jaksel slang) | **Lane B:** `lingua` + `Indo-RoBERTa` (`id`) / `XLM-RoBERTa` (other) |
+| **QA guarantee** | Lower — can drift across turns/chunks | High — reproducible JSON QA summary for Section 3 |
+
+**Opting out of Python is completely supported.** `scripts/prep_listening.py` is strictly optional. If you skip it, proceed with webchat-only (or spreadsheet) hygiene and record `prep_script: skipped (manual/LLM hygiene)` in Section 3 of `templates/report-brief.md`.
 
 ---
 
-## Quick Start
+## Example Use Cases
 
-### Webchat (No Setup)
-Attach the relevant `SKILL.md` (and `templates/report-brief.md` or `references/context-intake.md` when applicable) directly into your chat, paste or upload your data, and ask the model to execute the skill.
+1. **Ad-Hoc Launch Pulse (Level 1 — Webchat, no Python):**  
+   Attach `SKILL.md` + `templates/report-brief.md`, upload a ~150-row CSV, and say *"quick run — Weekly"*. Output: obfuscated `Start / Stop / Continue` brief with dataset-inferred context flagged in Section 3 and Section 7 marked `Skipped — live web context unavailable` if live browsing is off.
+2. **Post-Campaign / Multi-Batch Audit (Level 2 — Harness):**  
+   Run `scripts/prep_listening.py` on your export to strip raw handles, deduplicate on `(author_hash, text_clean, post_id)`, flag `emoji_only` rows, and output a JSON QA summary. Score sentiment via Lane B transformers or chunked API calls, verify 20–30 human spot-checks on sarcasm/irony, and hand the locked `report-brief.md` to `python-pptx`.
 
-### Agent Harness (Anti Gravity, Claude Code, Codex, etc.)
-Clone the repository and point your agent or workspace to the `skills/` directory:
+---
 
+## 60-Second Smoke Test
+
+Test the optional Level 2 pre-processor locally against the 40-row Indonesian/SEA fixture (`examples/sample-comments-id.csv`, which includes sarcasm, duplicates, `emoji_only`, punctuation-only, giveaway/tag-a-friend chains, reseller/link spam, Malay, and English spillover).
+
+**PowerShell (Windows):**
 ```powershell
-git clone [https://github.com/jonedot/social-media-agent-skills.git](https://github.com/jonedot/social-media-agent-skills.git)
+python scripts/prep_listening.py `
+  --input examples/sample-comments-id.csv `
+  --output out/clean_comments.csv `
+  --summary out/qa_summary.json `
+  --drop-noise
 ```
 
-For skill-specific trade-offs, Level 1 vs. Level 2 notes, and the 60-second smoke test on `social-listening-analysis`, see [`skills/social-listening-analysis/README.md`](skills/social-listening-analysis/README.md).
+*(Uses Python standard library only—no `pip install` required. Remove `--drop-noise` if you want to audit flagged giveaway/promo rows before excluding them.)*
+
+---
+
+## Key Methodological Rules & Trade-Offs
+
+- **Composite-key deduplication:** Always deduplicate on `(author_hash, text_clean, post_id)`—never on `text` alone, which would erase distinct users leaving identical praise/complaints.
+- **`emoji_only` pre-guard:** Tag emoji-only rows *before* language detection so `🔥🔥🔥` or `😭😭😭` aren't misrouted into random languages.
+- **Privacy by default:** Obfuscate personal handles (`User_001` or salted `author_hash`) unless the user explicitly opts in with organization-owned compliance responsibility (e.g., UU PDP, GDPR).
+- **Observable Advocacy Score (`Optional Proxy`):** Effort-weighted public-behavior signal (`3×` Tier 1 recommendations/defense/UGC, `2×` Tier 2 saves/shares if available, `1×` Tier 3 organic positive, `−2×` drag). **Hard gate:** suppress the numeric score (`N/A — sample too small`) when `n < 30` organic rows; tag **Low Confidence** when `30 ≤ n < 100`.
+- **Snapshot caveat:** Public social listening is **never** exhaustive monitoring, excludes dark social (WhatsApp/DM shares) and the silent majority, and **engagement is not a proxy for truth**.

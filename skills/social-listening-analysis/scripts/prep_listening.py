@@ -201,3 +201,128 @@ def run_prep(
             noise_reason = classify_noise(text_clean, mentions_count)
             if noise_reason:
                 noise_counts[noise_reason] = noise_counts.get(noise_reason, 0) + 1
+                if drop_noise:
+                    continue
+
+            lang_hint = detect_language_stub(text_clean, emoji_flag)
+            lang_counts[lang_hint] = lang_counts.get(lang_hint, 0) + 1
+            platform_counts[platform] = platform_counts.get(platform, 0) + 1
+
+            out_text = text_clean if keep_text_links else URL_RE.sub("[LINK]", text_clean)
+
+            rows_out.append(
+                {
+                    "post_id": post_id,
+                    "timestamp": timestamp,
+                    "platform": platform,
+                    "source_type": source_type,
+                    "author_hash": author_hash,
+                    "text_clean": out_text,
+                    "language_hint": lang_hint,
+                    "emoji_only": str(emoji_flag).lower(),
+                    "noise_reason": noise_reason or "",
+                    "existing_sentiment": (row.get(cols["existing_sentiment"] or "", "") or "").strip().lower(),
+                    "shares": safe_int(row.get(cols["shares"] or "")),
+                    "saves": safe_int(row.get(cols["saves"] or "")),
+                    "views": safe_int(row.get(cols["views"] or "")),
+                }
+            )
+
+    output_csv.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "post_id",
+        "timestamp",
+        "platform",
+        "source_type",
+        "author_hash",
+        "text_clean",
+        "language_hint",
+        "emoji_only",
+        "noise_reason",
+        "existing_sentiment",
+        "shares",
+        "saves",
+        "views",
+    ]
+    with output_csv.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for item in rows_out:
+            writer.writerow({k: ("" if item[k] is None else item[k]) for k in fieldnames})
+
+    deduped_rows = raw_rows - duplicate_rows
+    total_noise = sum(noise_counts.values())
+    noise_pct = round((total_noise / deduped_rows) * 100, 2) if deduped_rows else 0.0
+    organic_rows = deduped_rows - total_noise
+
+    summary: dict[str, Any] = {
+        "input_file": str(input_path),
+        "output_file": str(output_csv),
+        "drop_noise": drop_noise,
+        "raw_rows": raw_rows,
+        "duplicate_rows_removed": duplicate_rows,
+        "deduped_rows": deduped_rows,
+        "noise_rows_flagged": total_noise,
+        "noise_pct": noise_pct,
+        "noise_breakdown": noise_counts,
+        "organic_rows": organic_rows,
+        "rows_written": len(rows_out),
+        "emoji_only_rows": emoji_only_rows,
+        "platform_counts": platform_counts,
+        "language_hint_counts": lang_counts,
+        "advocacy_sample_gate": (
+            "N/A — sample too small (n < 30)"
+            if organic_rows < 30
+            else ("Low Confidence (30 <= n < 100)" if organic_rows < 100 else "Standard Confidence (n >= 100)")
+        ),
+    }
+
+    summary_json.parent.mkdir(parents=True, exist_ok=True)
+    with summary_json.open("w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+
+    return summary
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Deterministic pre-processor for social-listening-analysis (Level 2)."
+    )
+    parser.add_argument("--input", required=True, type=Path, help="Path to input CSV export.")
+    parser.add_argument("--output", required=True, type=Path, help="Path to cleaned output CSV.")
+    parser.add_argument("--summary", required=True, type=Path, help="Path to JSON QA summary.")
+    parser.add_argument(
+        "--drop-noise",
+        action="store_true",
+        help="Exclude flagged giveaway/promo/tag-chain noise rows from the output CSV.",
+    )
+    parser.add_argument(
+        "--keep-text-links",
+        action="store_true",
+        help="Keep raw URLs in text_clean instead of masking them as [LINK].",
+    )
+    parser.add_argument(
+        "--salt",
+        default=None,
+        help="Optional per-run salt for author_hash (defaults to a random 16-byte hex token).",
+    )
+    return parser.parse_args(argv)
+
+
+def main() -> int:
+    args = parse_args()
+    salt = args.salt or secrets.token_hex(16)
+    summary = run_prep(
+        input_path=args.input,
+        output_csv=args.output,
+        summary_json=args.summary,
+        salt=salt,
+        drop_noise=args.drop_noise,
+        keep_text_links=args.keep_text_links,
+    )
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

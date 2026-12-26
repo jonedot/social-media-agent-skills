@@ -68,7 +68,7 @@ Normalize incoming data to this core schema before analysis: `post_id`, `text`, 
 - **Tier 3 (Manual / Low-Cost Public Scrape):** Run all hygiene rules below **and** flag owned-channel sampling bias upfront.
 
 **Mandatory Cleaning Rules:**
-1. **Composite-Key Deduplication:** Deduplicate on `(author_id_or_hash, text, post_id)`—never on `text` alone.
+1. **Composite-Key Deduplication:** Deduplicate on `(author_hash, text_clean, post_id)`—never on `text` alone.
 2. **Noise Segregation:** Move giveaway entries, tag-a-friend chains, reseller/promo spam, and bot bursts into an `excluded_noise` bucket before calculating sentiment ratios.
 3. **`emoji_only` Pre-Guard:** Detect emoji-only comments *before* language detection so `🔥🔥🔥` or `😭😭😭` aren't misclassified into random languages. Route clear sentiment emojis separately or via lookup.
 4. **Language Routing:** Keep the primary market language (e.g., Indonesian `id`) as the baseline segment; segregate other languages so cross-market chatter doesn't distort baseline Net Sentiment.
@@ -80,3 +80,42 @@ Normalize incoming data to this core schema before analysis: `post_id`, `text`, 
 ### Net Sentiment Formula (Always State Explicitly)
 ```text
 Net Sentiment = (Positive − Negative) / (Positive + Negative + Neutral) × 100
+```
+- Exclude `excluded_noise` rows from the denominator.
+- Report `emoji_only` counts separately in Section 3 (route clear sentiment emojis via lookup; do not feed them into language detection).
+
+### Observable Advocacy Score *(Optional Proxy)*
+Effort-weighted public-behavior signal when the dataset supports it:
+```text
+Advocacy Score = (3 × Tier 1 + 2 × Tier 2 + 1 × Tier 3 − 2 × Drag) / Organic_N
+```
+- **Tier 1 (`3×`):** Unprompted recommendations, brand defense, or organic UGC/reviews.
+- **Tier 2 (`2×`):** Saves / shares (when post-level metrics are present; otherwise `N/A`).
+- **Tier 3 (`1×`):** Standard organic positive comments.
+- **Drag (`−2×`):** Organic negative comments / friction.
+- **Hard Sample Gate:** Suppress the numeric score (`N/A — sample too small`) when `n < 30` organic rows. Tag **Low Confidence** when `30 ≤ n < 100`.
+
+---
+
+## Step 4: Sentiment Calibration & Two-Lane Execution
+
+- **Lane A (Webchat LLM Rubric — Level 1 Default):**
+  - Score directly in chat using Indonesian/SEA sarcasm and code-switching calibration (e.g., `"Mantap banget nunggu 2 jam"` = **Negative / sarcasm**; `"Keren sih, rusak hari pertama"` = **Negative / sarcasm**; `"Agak pricey tapi oke"` = **Positive** or **Mixed**).
+  - Keep `scripts/prep_listening.py` strictly optional. If skipped, log `prep_script: skipped (manual/LLM hygiene)` in Section 3 of `templates/report-brief.md`.
+- **Lane B (Harness / Script — Level 2 Upgrade):**
+  - Pre-process with `scripts/prep_listening.py` (`--drop-noise` optional) to produce `clean_comments.csv` and `qa_summary.json`.
+  - Route non-emoji `id` rows to an Indonesian-tuned model (`Indo-RoBERTa`) and other SEA/English rows to a multilingual model (`XLM-RoBERTa`) after `lingua` detection.
+  - Perform **20–30 human spot-checks** on sarcasm, irony, and mixed sentiment before locking metrics.
+
+---
+
+## Step 5: Report Output Contract (`templates/report-brief.md`)
+
+Render the final brief using `templates/report-brief.md` (9 sections in order). Every brief **must** include:
+1. **Exact Net Sentiment formula** and `excluded_noise` % in Section 3.
+2. **All three mandatory caveats** in Section 3:
+   - *Scope & Data Limitation* (public snapshot only; excludes dark social & silent majority; engagement ≠ truth).
+   - *Tier & Sampling Bias* (e.g., owned-channel skew in Tier 3, or stratified sample rule).
+   - *Sentiment Labeling Bias* (sarcasm/irony, Jaksel/SEA code-switching, `emoji_only` caveats, and lane consistency).
+3. **Literal Section 7 fallback** (`Skipped — live web context unavailable`) when live search/browsing is unavailable.
+4. **Actionable `Start / Stop / Continue` table** in Section 9 grounded in exact dataset themes and quotes.

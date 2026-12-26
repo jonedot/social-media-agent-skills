@@ -33,6 +33,7 @@ A tight, opinionated set of **platform-agnostic, agent-ready Markdown skills** f
 ```text
 social-media-agent-skills/
 ├── README.md
+├── .gitignore
 ├── LICENSE
 └── skills/
     ├── references/
@@ -41,16 +42,28 @@ social-media-agent-skills/
     │   └── SKILL.md                            # SEARCH (v1.2.0) — Pre-launch brief & baseline audit
     ├── stakeholder-approval-workflow/
     │   └── SKILL.md                            # ALIGNED (v1.0.0) — Multi-department review & veto rules
-    └── performance-reporting-memo/
-        └── SKILL.md                            # BRIDGE (v1.1.0) — 3-tier post-campaign reporting memo
+    ├── performance-reporting-memo/
+    │   └── SKILL.md                            # BRIDGE (v1.1.0) — 3-tier post-campaign reporting memo
+    └── social-listening-analysis/              # Upstream/pulse: 3-tier listening & advocacy proxy
+        ├── README.md                           # Trade-offs, Level 1/2 usage & smoke-test notes
+        ├── SKILL.md                            # Core rules, fast-path, privacy gate & rubric
+        ├── references/
+        │   └── collection-playbook.md          # 3-tier intake schema, dedupe & language routing
+        ├── templates/
+        │   └── report-brief.md                 # Unified 9-section cadence brief
+        ├── scripts/
+        │   └── prep_listening.py               # Optional Level 2 deterministic prep & QA summary
+        └── examples/
+            └── sample-comments-id.csv          # 40-row ID/SEA smoke test fixture
 ```
 
 ---
 
-## The Three Core Skills
+## Skills Index
 
 | Stage | Skill | Framework | What It Prevents |
 | :--- | :--- | :--- | :--- |
+| **0. Upstream / Pulse** | [`social-listening-analysis`](skills/social-listening-analysis/SKILL.md) | **3-Tier Listening + Advocacy Proxy** | Hallucinated sentiment, PII leaks, oversized-export truncation, and uncalibrated sarcasm ([details & smoke test](skills/social-listening-analysis/README.md)). |
 | **1. Pre-launch** | [`campaign-funnel-evaluation`](skills/campaign-funnel-evaluation/SKILL.md) | **SEARCH** (`Set the job`, `Exposure`, `Attention`, `Response`, `Conversion`, `History`) | Weak briefs, guessed benchmarks, vanity-metric bias, and untracked conversions. |
 | **2. Review** | [`stakeholder-approval-workflow`](skills/stakeholder-approval-workflow/SKILL.md) | **ALIGNED** (`Articulate`, `Lock`, `Identify`, `Guide`, `Name`, `Escalate`, `Document`) | Endless feedback loops, conflicting department comments, silent vetoes, and stale version edits. |
 | **3. Post-launch** | [`performance-reporting-memo`](skills/performance-reporting-memo/SKILL.md) | **BRIDGE** (`Begin with decision`, `Read metrics as creative meaning`, `Include audience voice`, `Deliver "so what" / "now what"`, `Gauge audience`, `Express confidence honestly`) | Raw spreadsheet dumps, cherry-picked vanity wins, unverified causality claims, and guessing sentiment. |
@@ -77,7 +90,7 @@ These skills are **100% tool-neutral plain Markdown** with standard YAML frontma
 
 | Environment | Examples | How to Use |
 | :--- | :--- | :--- |
-| **Agentic IDEs & CLI Runners** | Claude Code, Codex, Google Antigravity (`agy`), Kilo Code, Cursor, Windsurf | Clone the repo or drop `skills/` into your workspace skills folder |
+| **Agentic IDEs & CLI Runners** | Claude Code, Codex, Google Anti Gravity (`agy`), Kilo Code, Cursor, Windsurf | Clone the repo or drop `skills/` into your workspace skills folder |
 | **Custom Agent / Workflow Builders** | OpenAI GPTs, Claude Projects, Gemini Gems, n8n, LangGraph, CrewAI | Upload `SKILL.md` + `context-intake.md` as Knowledge / System Instructions |
 | **Standard Chat Windows** | ChatGPT, Claude, Gemini, Perplexity, OpenRouter | Copy-paste any single `SKILL.md` directly into the chat (inline fallbacks handle missing `context-intake.md`) |
 
@@ -91,7 +104,7 @@ cd social-media-agent-skills
 # Claude Code
 mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
 
-# Antigravity / agy
+# Anti Gravity / agy
 mkdir -p ~/.gemini/config/skills && cp -r skills/* ~/.gemini/config/skills/
 
 # Codex CLI

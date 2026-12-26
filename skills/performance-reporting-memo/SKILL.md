@@ -1,7 +1,7 @@
 ---
 name: performance-reporting-memo
 description: Turns raw campaign data dumps and disconnected charts into factual, substantiated stories that drive real decisions. Runs the BRIDGE framework (Begin with decision, Read metrics as creative meaning, Include audience voice, Deliver so what and now what, Gauge audience, Express confidence honestly) to deliver a 3-tier memo—Executive Summary, Executive Information, and granular Supporting Data—without cherry-picking vanity metrics, hiding data discrepancies, or guessing causality.
-version 1.1.0
+version: 1.1.0
 ---
 
 # Performance Reporting Memo (`BRIDGE`)

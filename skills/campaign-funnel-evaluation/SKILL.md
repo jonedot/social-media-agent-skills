@@ -104,4 +104,12 @@ Include a **Tracking Readiness Check** (UTMs, pixel/CAPI events, landing-page/CR
 1. **Prioritized Fixes (Before Budget/Creative Lock):**
    - Rank by **lower-funnel impact** first (`Critical` → `High` → `Supporting`).
    - Specify the **owner** (e.g., Strategy, Creative, Performance Media, Analytics/Tracking, Account Lead) and the **exact evidence needed** to close each gap.
-2. **Sample Creative Ideas & Hooks (
+2. **Sample Creative Ideas & Hooks (Traceable to the Objective):**
+   - Propose 2–3 concrete hooks or creative directions, each written as a **specific** asset—actual hook line, format, visual cue, and CTA—never a vague concept.
+   - Map every idea along the traceable chain so stakeholders can see exactly why it exists:
+     `Business Objective → Performance Data → Creative Enabler → Business Result`
+   - Label any untested angle or hypothesis `[CREATIVE PROPOSAL — CONFIRM]`, and tag any supporting external benchmark as `[PROXY BENCHMARK: Source, Year, Region/Category]` with one concrete limitation.
+   - Match the local market register (language, culture, code-switching); for non-English or multilingual markets, keep the local phrasing and add a brief English gloss for the review team.
+
+### Next-Step Handoff
+Once the verdict is `READY TO LOCK` (or the listed `CONDITIONAL PASS` risks are resolved), hand the evaluated brief and creative direction to **`stakeholder-approval-workflow` (`ALIGNED`)** for multi-stakeholder review and sign-off.

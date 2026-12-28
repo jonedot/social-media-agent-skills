@@ -9,11 +9,13 @@ version: 1.1.0
 Reach for this skill after a campaign or marketing activity runs—especially when reports look like raw spreadsheet dumps, charts with no story, vanity-metric victory laps hiding a flat lower funnel, or speculation pretending to be insight. It turns raw performance data into a factual, substantiated story built for top stakeholders while giving managers the granular data they need to review, learn, and act.
 
 **When NOT to use this skill:**
+
 - Do **not** use to evaluate a pre-launch brief or agency campaign plan before spend is locked — use `campaign-funnel-evaluation` (`SEARCH`).
 - Do **not** use to untangle conflicting multi-department feedback or document sign-offs — use `stakeholder-approval-workflow` (`ALIGNED`).
 - Do **not** use for simple one-line metric lookups or formatting a single raw spreadsheet with no reporting narrative.
 
 To make post-campaign reporting repeatable, this skill uses the **BRIDGE** structure:
+
 - **B — Begin with decision:** Lead with the recommendation/choice upfront—not a chronological recap or chart dump.
 - **R — Read metrics as creative meaning:** Translate numbers into what the audience actually noticed, felt, or did.
 - **I — Include audience voice:** Pair quantitative metrics with real comments, DMs, replies, or qualitative signals.
@@ -58,7 +60,9 @@ Verify what the user has provided:
 Always deliver the memo in three sequential tiers so top stakeholders get the decision fast and managers get granular evidence to review and learn from:
 
 ### Tier 1: Executive Summary (Top Stakeholders — Max ~120 Words)
+
 Keep this scannable in 30 seconds:
+
 - **Headline Story (2–3 sentences):** What actually happened against the business objective, written as a clear, factual narrative.
 - **Primary Decision / Recommendation (`B — Begin with decision`):** The single call leadership needs to approve or note right now (e.g., Scale, Reallocate, Pause & Rework, or Hold).
 - **Confidence Level (`E — Express confidence honestly`):** Select one rating and add a one-line justification:
@@ -68,6 +72,7 @@ Keep this scannable in 30 seconds:
 - **Audience Voice Warning (only if missing):** Explicit one-line flag that qualitative voice was not provided and root causes remain hypothesis-only.
 
 ### Tier 2: Executive Information (Strategic Takeaways & Next Actions)
+
 - **Key Business Impact Summary:** Compact narrative + table focusing on lower-funnel outcomes first (**Conversion/Response**) with supporting context (**Exposure/Attention**) against baseline/target.
 - **What the Numbers Mean (`R — Read metrics as creative meaning`):** Translate core metric shifts into human/creative behavior (e.g., high hook retention + low CTR = entertainment without clear offer). Prefix with `[HYPOTHESIS]` whenever `I` is `MISSING`.
 - **Action Plan — Stop / Continue / Start (`D — Deliver so what and now what`):**
@@ -79,6 +84,7 @@ Keep this scannable in 30 seconds:
 | **Start** | | | | |
 
 ### Tier 3: Supporting Data & Information (Manager Review & Learning Layer)
+
 - **Granular Channel / Asset Breakdown (Roll-Up & Outlier Rule):** Summarize performance by channel, format, or key creative asset with baselines, deltas, and tracking notes. For large datasets/CSVs, do **not** echo every raw row—present rolled-up totals plus the top/bottom outliers and notable anomalies. (Tables and chart suggestions strictly substantiate Tier 1–2 claims.)
 - **Source Reconciliation & Variance (if multiple sources exist):** Briefly list conflicting platform vs. analytics/CRM metrics and confirm which source drove Tier 1.
 - **Audience Voice Evidence (`I — Include audience voice`):**

@@ -129,6 +129,7 @@ mkdir -p ~/.agents/skills && cp -r skills/* ~/.agents/skills/
 ## Before You Paste (Privacy & Sanitization)
 
 These skills ask you to share campaign briefs, feedback threads, performance exports, and audience comments. **Always sanitize inputs before sharing with any AI agent:**
+
 - Remove or mask **client/brand codenames, unannounced pricing, NDA-covered terms, and internal URLs**.
 - Strip **personal data (PII)**: reviewer emails, phone numbers, addresses, and user handles from pasted comments/DMs.
 - Aggregate sensitive spreadsheet columns before uploading rather than pasting raw unredacted tables.

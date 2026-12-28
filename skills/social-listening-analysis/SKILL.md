@@ -16,7 +16,9 @@ tags:
 Turn raw public social media comments, mentions, and competitor posts into a decision-ready executive brief—without hallucinating sentiment, leaking PII, or choking on oversized exports.
 
 ## When to Use
+
 Use this skill when the user asks:
+
 - "What are people saying about [brand/product/campaign]?"
 - "Run a [Weekly / Monthly / Quarterly / DAR / AAR] social listening report."
 - "Analyze this CSV/Sheet export of comments or mentions."
@@ -24,6 +26,7 @@ Use this skill when the user asks:
 - "Compare sentiment or content performance against competitors."
 
 ## Quick Start: How to Use This in Webchat
+
 1. Upload or paste your listening dataset (CSV, Google Sheet export, or pasted comment list).
 2. Attach or paste this `SKILL.md` (and `templates/report-brief.md` when rendering the final brief).
 3. State the **report cadence** you want (e.g., *"Run a Weekly social listening report"* or *"Run an Ad-Hoc spike check"*).
@@ -34,7 +37,9 @@ Use this skill when the user asks:
 ## Step 1: Pre-Flight Gates (Run Before Any Scoring)
 
 ### 1.1 Context Intake (Minimum Viable Brand Context)
+
 Check first if the user already provided `../references/context-intake.md` (shared repo intake) or a `brand-kb.md`. If not, ask briefly for:
+
 - **Brand & Core Category** *(Required)* — Grounds theme clustering and separates category noise from brand friction.
 - **Target Market & Language Baseline** *(Required, e.g., Indonesia / `id`)* — Locks slang, sarcasm, and code-switching rules.
 - **3 Default Competitors** *(Recommended)* — Feeds the competitor benchmark section.
@@ -43,13 +48,17 @@ Check first if the user already provided `../references/context-intake.md` (shar
 *Guardrail:* Never invent market share, SKU pricing, or competitor positioning. Use only user-supplied context or verified external search. If skipped or fast-pathed, proceed using dataset signals only and flag the gap in Section 3.
 
 ### 1.2 Privacy & Attribution Policy (Default-Safe Gate)
+
 - **Default:** Obfuscate personal usernames/handles (e.g., `User_001` or a per-run salted `author_hash`) before batch sentiment analysis or report rendering. Retain raw handles only locally if needed for deduplication.
 - **Explicit Opt-In:** Ask once before starting (unless fast-pathed):
   > *"By default, usernames are obfuscated to protect privacy. Do you want to enable real usernames/handles for attribution (e.g., KOL tracking or crisis escalation)? You are responsible for ensuring compliance with your organization's data privacy policies and local regulations (e.g., UU PDP, GDPR)."*
+
 - **Non-interactive / headless fallback:** If no confirmation is provided, proceed strictly with obfuscated IDs.
 
 ### 1.3 Context & Token Exhaustion Guardrail
+
 Large exports cause silent truncation, inconsistent sentiment labels across chunks, and rate-limit failures in webchat. Inspect **row count × average text length** before scoring:
+
 - **Soft warning (~300+ rows or long threads):** Warn before scoring that full-file in-chat analysis risks context drift or truncated themes.
 - **Hard stop / reroute (~1,000+ rows or multi-sheet dumps):** Do **not** attempt raw row-by-row scoring in a single webchat turn. Require one of:
   1. **Prune locally:** Deduplicate and drop unused columns (URLs, bios, avatars), keeping `post_id`, `text`, `timestamp`, `platform`, `source_type`, and optional `existing_sentiment` / `shares` / `saves` / `views`.
@@ -70,6 +79,7 @@ Normalize incoming data to this core schema before analysis: `post_id`, `text`, 
 - **Tier 3 (Manual / Low-Cost Public Scrape):** Run all hygiene rules below **and** flag owned-channel sampling bias upfront.
 
 **Mandatory Cleaning Rules:**
+
 1. **Composite-Key Deduplication:** Deduplicate on `(author_hash, text_clean, post_id)`—never on `text` alone.
 2. **Noise Segregation:** Move giveaway entries, tag-a-friend chains, reseller/promo spam, and bot bursts into an `excluded_noise` bucket before calculating sentiment ratios.
 3. **`emoji_only` Pre-Guard:** Detect emoji-only comments *before* language detection so `🔥🔥🔥` or `😭😭😭` aren't misclassified into random languages. Route clear sentiment emojis separately or via lookup.
@@ -80,17 +90,22 @@ Normalize incoming data to this core schema before analysis: `post_id`, `text`, 
 ## Step 3: Sentiment, Net Sentiment & Observable Advocacy
 
 ### Net Sentiment Formula (Always State Explicitly)
+
 ```text
 Net Sentiment = (Positive − Negative) / (Positive + Negative + Neutral) × 100
 ```
+
 - Exclude `excluded_noise` rows from the denominator.
 - Report `emoji_only` counts separately in Section 3 (route clear sentiment emojis via lookup; do not feed them into language detection).
 
 ### Observable Advocacy Score *(Optional Proxy)*
+
 Effort-weighted public-behavior signal when the dataset supports it:
+
 ```text
 Advocacy Score = (3 × Tier 1 + 2 × Tier 2 + 1 × Tier 3 − 2 × Drag) / Organic_N
 ```
+
 - **Tier 1 (`3×`):** Unprompted recommendations, brand defense, or organic UGC/reviews.
 - **Tier 2 (`2×`):** Saves / shares (when post-level metrics are present; otherwise `N/A`).
 - **Tier 3 (`1×`):** Standard organic positive comments.
@@ -114,6 +129,7 @@ Advocacy Score = (3 × Tier 1 + 2 × Tier 2 + 1 × Tier 3 − 2 × Drag) / Organ
 ## Step 5: Report Output Contract (`templates/report-brief.md`)
 
 Render the final brief using `templates/report-brief.md` (9 sections in order). Every brief **must** include:
+
 1. **Exact Net Sentiment formula** and `excluded_noise` % in Section 3.
 2. **All three mandatory caveats** in Section 3:
    - *Scope & Data Limitation* (public snapshot only; excludes dark social & silent majority; engagement ≠ truth).

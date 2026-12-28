@@ -26,16 +26,21 @@ Normalize incoming exports into these columns before analysis:
 ## 2. 3-Tier Intake Routing
 
 ### Tier 1 — Enterprise Tools (API / MCP)
+
 *(Brandwatch, Digimind, Isentia, Meltwater, etc.)*
+
 - Pull pre-aggregated volume, SOV, and sentiment splits for the reporting window.
 - Export **20–30 random raw rows** per language/platform slice to spot-check sarcasm, Jaksel code-switching, and giveaway noise before trusting vendor Net Sentiment.
 
 ### Tier 2 — Exported CSV / Google Sheets
+
 - Prune heavy columns first (Section 3) to avoid webchat token exhaustion.
 - Run all **Pre-Analysis Cleaning Rules** (Section 4) before scoring sentiment.
 
 ### Tier 3 — Manual / Low-Cost Public Scraping
+
 *(e.g., conservative pagination, manual CSV exports, local browser captures)*
+
 - Prioritize high-density comment channels over sparse mention channels when quota is tight.
 - Mix top posts, recent posts, and complaint/promo-heavy threads instead of pulling only consecutive giveaway posts.
 - **Mandatory Bias Flag:** Disclose owned-channel sampling skew in Section 3 of `templates/report-brief.md`.
@@ -45,6 +50,7 @@ Normalize incoming exports into these columns before analysis:
 ## 3. Column Pruning & Webchat Token Budgets
 
 Strip non-analytical metadata **before** uploading to webchat LLMs:
+
 - **Drop:** Profile URLs, avatar links, full bios, raw JSON blobs, media dimensions, scrape timestamps, internal tracker IDs.
 - **Keep:** Only the normalized schema columns from Section 1.
 - **Size heuristics (row count × average text length):**
@@ -81,5 +87,6 @@ Execute in this exact order so downstream ratios stay honest:
 For 1,000+ rows or repeatable harness runs (`agy`, Claude Code, Codex), use `scripts/prep_listening.py` to generate a pseudonymized, composite-key-deduped CSV plus a JSON QA summary for Section 3.
 
 After `prep_listening.py`:
+
 - Route non-emoji `id` rows to an Indonesian-tuned transformer (e.g., `Indo-RoBERTa`) and other SEA/English rows to a multilingual transformer (e.g., `cardiffnlp/twitter-xlm-roberta-base-sentiment`) after `lingua` detection.
 - Run **20–30 human spot-checks** on sarcasm, irony, and mixed sentiment before locking Net Sentiment or feeding `templates/report-brief.md`.

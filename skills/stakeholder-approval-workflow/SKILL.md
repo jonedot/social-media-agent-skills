@@ -9,11 +9,13 @@ version: 1.0.0
 Reach for this skill whenever a brief, script, key visual, deck, or campaign asset enters multi-stakeholder review—especially when comments contradict each other across departments, Legal/QC holds silent veto power, or teams lose track of which version is actually approved.
 
 **When NOT to use this skill:**
+
 - Do **not** use to evaluate pre-launch campaign strategy, benchmarks, or funnel metrics — use `campaign-funnel-evaluation` (`SEARCH`).
 - Do **not** use to summarize post-campaign performance data — use `performance-reporting-memo` (`BRIDGE`).
 - Do **not** use for rewriting a single standalone email with no multi-stakeholder review or sign-off tracking.
 
 To keep reviews fast and defensible, this skill uses the **ALIGNED** structure:
+
 - **A — Articulate the ask:** State the exact asset, decision needed, and deadline (with timezone) upfront.
 - **L — Lock the version:** Stamp a single canonical version ID and source link so reviewers never mark up stale drafts.
 - **I — Identify reviewers & veto power:** Separate **Approvers (veto)**, **Consulted (advisory)**, and **Informed (FYI)**.

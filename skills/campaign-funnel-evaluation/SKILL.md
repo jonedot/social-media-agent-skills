@@ -9,11 +9,13 @@ version: 1.2.0
 Reach for this skill when you're reviewing a campaign plan or agency deck and notice any of these red flags: no clear business goal beyond "awareness," missing or guessed benchmarks, creative ideas that can't explain how they drive revenue, or heavy focus on views/likes while lower-funnel outcomes are ignored. It enforces an evidence-first baseline check before locking budget or creative.
 
 **When NOT to use this skill:**
+
 - Do **not** use for quick copy edits, standalone captions, or single-asset tweaks with no campaign objective or brief review.
 - Do **not** use for resolving multi-department feedback or conflicting stakeholder comments on a draft — use `stakeholder-approval-workflow` (`ALIGNED`).
 - Do **not** use for post-campaign executive reporting memos — use `performance-reporting-memo` (`BRIDGE`).
 
 To make the evaluation repeatable across teams, this skill uses the **SEARCH** structure:
+
 - **S — Set the job:** Lock one primary business objective before debating formats or channels.
 - **E — Exposure:** Assess reach, impressions, and distribution fit against the target audience.
 - **A — Attention:** Evaluate hooks, retention, and thumb-stop mechanics.
@@ -51,7 +53,9 @@ Verify what the user has provided:
 - **Soft / gated input (do not stall intake):** Historical Data / Report. If missing or incomplete, **do not block**—proceed directly to **Step 2 (Historical Baseline Gate)**.
 
 ### Optional Market & Brand Context (Recommended for sharper output)
+
 If any of these are missing, **do not stall execution**—proceed using what you have, explicitly mark gaps as `ASSUMED / MISSING`, and ask the user to confirm them before final lock:
+
 - **Market & Language:** Country/region, primary language(s) (including multilingual/code-switching audiences), and relevant cultural or regulatory nuances.
 - **Budget / Media Tier & Currency:** Organic-only vs. paid test vs. full launch (with currency) so tracking and testing recommendations stay realistic.
 - **Target Audience Profile:** Who this is for (life stage, behavior, purchase trigger).
@@ -81,6 +85,7 @@ Always output in two sequential parts: **Part A (Scorecard)** followed by **Part
 ### Part A: SEARCH Evaluation Scorecard
 
 **Grading Key:**
+
 - **`PASS`** — Backed by verified baseline/evidence and directly tied to the concrete business objective.
 - **`RISK`** — Present, but weakly justified, unverified, or skewed toward vanity metrics over lower-funnel impact.
 - **`MISSING`** — Absent, untracked, or unverified (automatically blocks a `READY TO LOCK` verdict).
@@ -95,6 +100,7 @@ Always output in two sequential parts: **Part A (Scorecard)** followed by **Part
 | **H — History** | | Critical | | | |
 
 Include a **Tracking Readiness Check** (UTMs, pixel/CAPI events, landing-page/CRM handoff) and a short **Verdict** directly beneath the table:
+
 - `READY TO LOCK` — Clear objective, verified baseline, lower-funnel tracking intact, strong creative-to-goal link.
 - `CONDITIONAL PASS` — Workable direction, but listed risks must be resolved before media spend.
 - `HOLD — REWORK REQUIRED` — Missing objective, unverified data masquerading as fact, or vanity-metric bias.
@@ -112,4 +118,5 @@ Include a **Tracking Readiness Check** (UTMs, pixel/CAPI events, landing-page/CR
    - Match the local market register (language, culture, code-switching); for non-English or multilingual markets, keep the local phrasing and add a brief English gloss for the review team.
 
 ### Next-Step Handoff
+
 Once the verdict is `READY TO LOCK` (or the listed `CONDITIONAL PASS` risks are resolved), hand the evaluated brief and creative direction to **`stakeholder-approval-workflow` (`ALIGNED`)** for multi-stakeholder review and sign-off.

@@ -2,6 +2,8 @@
 
 A webchat-first, harness-ready social listening skill for turning raw public social media comments, mentions, and competitor posts into a decision-ready `Start / Stop / Continue` executive brief.
 
+*Start free with any CSV, Sheet export, or pasted thread—upgrade to a live MCP connector whenever you already have one connected.*
+
 > **Root README Policy:** All skill-specific trade-offs, Level 1 vs. Level 2 notes, and smoke-test instructions live **here** so the repository root `README.md` stays a lean index for `SEARCH → ALIGNED → BRIDGE` and this skill.
 
 ---

@@ -63,6 +63,8 @@ Large exports cause silent truncation, inconsistent sentiment labels across chun
 
 Normalize incoming data to this core schema before analysis: `post_id`, `text`, `timestamp`, `platform`, `source_type` (`owned_comment` | `earned_mention` | `reply`), and optional `existing_sentiment`, `shares`, `saves`, and `views`. Full details live in `references/collection-playbook.md`.
 
+- **Optional MCP Check (Provider-Agnostic):** If a listening MCP server is already connected in your session, offer to pull live mentions directly into the normalized schema above. Otherwise, proceed immediately with the user's raw export or pasted comments—never block waiting for paid subscriptions or API keys.
+
 - **Tier 1 (API / MCP Enterprise Tools: Brandwatch, Digimind, Isentia, Meltwater):** Use vendor counts, then **spot-check 20–30 random rows** for sarcasm, slang, or local-language mislabels.
 - **Tier 2 (Exported CSV / Sheet):** Prune columns and run the hygiene rules below.
 - **Tier 3 (Manual / Low-Cost Public Scrape):** Run all hygiene rules below **and** flag owned-channel sampling bias upfront.

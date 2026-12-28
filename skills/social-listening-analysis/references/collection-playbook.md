@@ -27,7 +27,7 @@ Normalize incoming exports into these columns before analysis:
 
 ### Tier 1 — Enterprise Tools (API / MCP)
 
-*(Brandwatch, Digimind, Isentia, Meltwater, etc.)*
+Examples: Brandwatch, Digimind, Isentia, Meltwater, etc.
 
 - Pull pre-aggregated volume, SOV, and sentiment splits for the reporting window.
 - Export **20–30 random raw rows** per language/platform slice to spot-check sarcasm, Jaksel code-switching, and giveaway noise before trusting vendor Net Sentiment.
@@ -39,7 +39,7 @@ Normalize incoming exports into these columns before analysis:
 
 ### Tier 3 — Manual / Low-Cost Public Scraping
 
-*(e.g., conservative pagination, manual CSV exports, local browser captures)*
+Examples: conservative pagination, manual CSV exports, local browser captures.
 
 - Prioritize high-density comment channels over sparse mention channels when quota is tight.
 - Mix top posts, recent posts, and complaint/promo-heavy threads instead of pulling only consecutive giveaway posts.

@@ -95,7 +95,8 @@ These skills are **100% tool-neutral plain Markdown** with standard YAML frontma
 | **Custom Agent / Workflow Builders** | OpenAI GPTs, Claude Projects, Gemini Gems, n8n, LangGraph, CrewAI | Upload `SKILL.md` + `context-intake.md` as Knowledge / System Instructions |
 | **Standard Chat Windows** | ChatGPT, Claude, Gemini, Perplexity, OpenRouter | Copy-paste any single `SKILL.md` directly into the chat (inline fallbacks handle missing `context-intake.md`) |
 
-**Quick install**
+### Quick install
+
 ```bash
 # Option A: Install via skills CLI (works with Claude Code, Codex, Anti Gravity, etc.)
 npx skills add jonedot/social-media-agent-skills
